@@ -73,7 +73,7 @@ pip install torch torchvision opencv-python numpy
 - **Subscribes to:**
   - `/color/preview/image` (sensor_msgs/Image)
 - **Publishes to:**
-  - `/rpi_11/prediction_topic` (std_msgs/String with heading info)
+  - `/rpi_11/prediction_topic` (nav_msgs/Path with heading info)
 - **Description:**
   - Loads a pretrained ResNet18 model for inference.
   - Predicts the object's X offset, Z distance, and computes angle from camera input.
@@ -141,7 +141,7 @@ ros2 run my_nodes gap_finder.py
 |--------------------------|--------------------|-----------------------------------|
 | `/rpi_11/scan`           | sensor_msgs/LaserScan | LIDAR data for navigation         |
 | `/color/preview/image`   | sensor_msgs/Image  | RGB camera feed for vision model |
-| `/rpi_11/prediction_topic` | nav_msgs/Path OR std_msgs/String | Predicted heading or debug text |
+| `/rpi_11/prediction_topic` | nav_msgs/Path | Predicted heading or debug text |
 
 ---
 

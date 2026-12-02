@@ -81,7 +81,7 @@ class CameraPredictorNode(Node):
 
             # Publish as Path message (compatible with gap_finder)
             path_msg = Path()
-            path_msg.header.stamp = self.get_clock().now().to_msg()
+            path_msg.header.stamp = msg.header.stamp
             path_msg.header.frame_id = "camera_link"
 
             pose = PoseStamped()

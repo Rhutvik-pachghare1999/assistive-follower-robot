@@ -30,3 +30,13 @@ jobs:
           python -m py_compile my_nodes/scripts/predict_publisher_node.py
           python -m py_compile gui/ros2_gui.py
           echo "ROS 2 module syntax OK"
+  controller:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test controller with ROS messages
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 -m unittest discover -s tests -v
